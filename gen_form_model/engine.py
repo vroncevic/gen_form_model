@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     gen_form_model is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -27,17 +27,18 @@ from sys import stdout
 
 from ats_utilities.base.engine import Base
 from ats_utilities.logger.ilogger import ILogger
-from ats_utilities.exceptions import ATSValueError, ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
 
 from gen_form_model.setup.bundle import GenFormModelBundle
 from gen_form_model.setup.validator import GenFormModelBundleValidator
 from gen_form_model.infrastructure.cli.icli import ICLI
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/gen_form_model'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/gen_form_model'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/gen_form_model/blob/dev/LICENSE'
-__version__ = '2.0.1'
+__version__ = '2.0.2'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -94,7 +95,7 @@ class GenFormModel(Base):
             )
 
             # Setting up logger for tool engine
-            self._logger = self.get_context().logger
+            self._logger = self.get_bundle().context_bundle.logger
             self._logger.write_log(
                 INFO, '✅ gen_form_model: engine initialized successfully!'
             )
@@ -134,17 +135,13 @@ class GenFormModel(Base):
                 )
                 return True
 
-            self._logger.write_log(
-                ERROR, '❌ gen_form_model: engine not initialized!'
-            )
+            stdout.write('❌ gen_form_model: engine not initialized!\n')
             return False
 
         except (ATSValueError, ATSTypeError) as exc:
-            self._logger.write_log(ERROR, f'❌ gen_form_model: {exc}!')
+            stdout.write(f'❌ gen_form_model: {exc}!\n')
             return False
 
         except Exception as exc:
-            self._logger.write_log(
-                ERROR, f'❌ gen_form_model unexpected exception: {exc}!'
-            )
+            stdout.write(f'❌ gen_form_model unexpected exception: {exc}!\n')
             return False
